@@ -1,0 +1,61 @@
+<html>
+
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>CivicFix</h2>
+
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/report">📢 Report Issue</a>
+<a href="/complaints">📋 View Complaints</a>
+<a href="/track">🔎 Track Complaint</a>
+<a href="/map">🗺 Map</a>
+<a href="/profile">👤 Profile</a>
+
+</div>
+
+<div class="main">
+
+<h2>Track Complaint</h2>
+
+<form method="post">
+
+<input name="cid" placeholder="Enter Complaint ID">
+
+<button class="btn">Track</button>
+
+</form>
+
+<!-- ✅ RESULT SECTION -->
+
+{% if error %}
+<p style="color:red;">{{error}}</p>
+{% endif %}
+
+{% if complaint %}
+
+<div class="card">
+
+<h3>{{complaint.title}}</h3>
+
+<p><b>Category:</b> {{complaint.category}}</p>
+<p><b>Location:</b> {{complaint.location}}</p>
+<p><b>Status:</b> {{complaint.status}}</p>
+<p><b>Votes:</b> {{complaint.votes}}</p>
+
+<img src="/static/uploads/{{complaint.image}}" width="100%">
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
